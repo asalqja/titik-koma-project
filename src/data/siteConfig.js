@@ -23,6 +23,8 @@ export const siteConfig = {
   email: 'fatihbagja123@gmail.com',
   instagramHandle: '@fatih_qja',
   instagramUrl: 'https://instagram.com/fatih_qja',
+  // Opsional: isi nomor WA Bisnis format 628xxx jika ingin tombol WhatsApp aktif otomatis
+  whatsappNumber: '',
   location: 'Indonesia • Remote Friendly',
 
   // Profil pemilik & integrasi form

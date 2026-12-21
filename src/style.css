@@ -394,6 +394,7 @@ textarea {
 /* Floating Hero Studio Window */
 .hero-visual {
   position: relative;
+  padding: 12px 6px;
 }
 
 .code-window {
@@ -455,6 +456,7 @@ textarea {
 
 .floating-badge {
   position: absolute;
+  z-index: 6;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -467,19 +469,19 @@ textarea {
 }
 
 .badge-top {
-  top: -18px;
-  right: -12px;
+  top: -8px;
+  right: 12px;
   background: var(--amber);
   color: #171923;
-  transform: rotate(6deg);
+  transform: rotate(3deg);
 }
 
 .badge-bottom {
-  bottom: -16px;
-  left: -14px;
+  bottom: -6px;
+  left: 10px;
   background: var(--mint);
   color: #ffffff;
-  transform: rotate(-4deg);
+  transform: rotate(-3deg);
 }
 
 /* Trust & Stats Strip */
@@ -989,7 +991,7 @@ textarea {
   background: var(--bg-elevated);
   border: 2.5px solid var(--border);
   border-radius: 20px;
-  padding: 26px;
+  padding: 30px 26px 26px;
   box-shadow: var(--shadow);
   position: relative;
   overflow: hidden;
@@ -1003,10 +1005,11 @@ textarea {
 .service-card::before {
   content: '';
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 8px;
+  top: 12px;
+  left: 22px;
+  right: 22px;
+  height: 6px;
+  border-radius: 999px;
   background: var(--card-accent, var(--indigo));
 }
 
@@ -1050,6 +1053,19 @@ textarea {
   font-size: 13px;
   font-weight: 700;
   box-shadow: 2px 2px 0 #171923;
+}
+
+.price-subnote {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--indigo);
+  text-align: right;
+  line-height: 1.3;
+  max-width: 240px;
+}
+
+[data-theme='dark'] .price-subnote {
+  color: var(--amber);
 }
 
 .price-meta {
@@ -1448,7 +1464,7 @@ textarea {
 
 /* Footer */
 .footer {
-  padding: 30px 0 42px;
+  padding: 32px 0 82px;
   border-top: 2.5px solid var(--border);
   margin-top: 40px;
 }
@@ -1614,8 +1630,8 @@ textarea {
 /* Scroll reveal */
 .reveal {
   opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.45s ease, transform 0.45s ease;
+  transform: translateY(10px);
+  transition: opacity 0.22s ease-out, transform 0.22s ease-out;
 }
 
 .reveal.shown {
@@ -1675,19 +1691,23 @@ textarea {
     align-items: flex-start;
   }
 
+  .price-subnote {
+    text-align: left;
+  }
+
   .animasi-showcase {
     padding: 22px;
     gap: 24px;
   }
 
   .badge-top {
-    right: 6px;
-    top: -14px;
+    right: 8px;
+    top: -6px;
   }
 
   .badge-bottom {
-    left: 6px;
-    bottom: -14px;
+    left: 8px;
+    bottom: -6px;
   }
 
   .animasi-badge-top {

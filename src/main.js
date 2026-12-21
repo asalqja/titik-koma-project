@@ -313,6 +313,7 @@ function renderApp() {
                   <div class="service-icon">${s.icon}</div>
                   <div class="price-row">
                     <span class="price-badge">${escapeHtml(s.priceFrom)}</span>
+                    ${s.priceSubNote ? `<span class="price-subnote">${escapeHtml(s.priceSubNote)}</span>` : ''}
                     <span class="price-meta">⏱ ${escapeHtml(s.duration)} • ✏️ ${escapeHtml(s.revisions)}</span>
                   </div>
                 </div>
@@ -441,6 +442,14 @@ function renderApp() {
                 lewat <strong>DM Instagram ${escapeHtml(siteConfig.instagramHandle)}</strong> atau <strong>Email</strong>.
               </p>
               <div class="contact-links">
+                ${
+                  siteConfig.whatsappNumber
+                    ? `<a class="contact-link" href="https://wa.me/${escapeHtml(siteConfig.whatsappNumber.replace(/\D/g, ''))}" target="_blank" rel="noopener noreferrer">
+                  <span>💬</span>
+                  <span>WhatsApp Bisnis: +${escapeHtml(siteConfig.whatsappNumber.replace(/\D/g, ''))}</span>
+                </a>`
+                    : ''
+                }
                 <a class="contact-link" href="mailto:${escapeHtml(siteConfig.email)}">
                   <span>✉️</span>
                   <span>${escapeHtml(siteConfig.email)}</span>
@@ -498,6 +507,17 @@ function renderApp() {
                   ✅ Brief siap &amp; sudah disalin ke clipboard! Tinggal tempel di DM IG atau kirim lewat Email.
                 </p>
                 <div class="brief-success-actions">
+                  ${
+                    siteConfig.whatsappNumber
+                      ? `<a
+                    id="brief-wa-link"
+                    class="btn btn-mint btn-sm"
+                    href="https://wa.me/${escapeHtml(siteConfig.whatsappNumber.replace(/\D/g, ''))}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >💬 Kirim via WhatsApp ↗</a>`
+                      : ''
+                  }
                   <a
                     id="brief-ig-link"
                     class="btn btn-amber btn-sm"
@@ -858,6 +878,11 @@ function initBriefForm() {
     if (mailLink) {
       mailLink.href = `mailto:${siteConfig.email}?subject=${subject}&body=${body}`;
     }
+    const waLink = document.getElementById('brief-wa-link');
+    if (waLink && siteConfig.whatsappNumber) {
+      const waDigits = siteConfig.whatsappNumber.replace(/\D/g, '');
+      waLink.href = `https://wa.me/${waDigits}?text=${body}`;
+    }
 
     if (successText) {
       successText.textContent = sentToNetlify
@@ -898,7 +923,7 @@ function initScrollReveal() {
         }
       });
     },
-    { threshold: 0.1 }
+    { threshold: 0.01, rootMargin: '0px 0px 100px 0px' }
   );
   els.forEach((el) => io.observe(el));
 }
