@@ -135,6 +135,7 @@ export const PROJECT_CATEGORIES = [
   { key: 'game', label: 'Game 3D' },
   { key: 'web', label: 'Web & UMKM' },
   { key: 'app', label: 'Web App' },
+  { key: 'animasi', label: 'Video Animasi' },
 ];
 
 export const projects = [
@@ -143,9 +144,10 @@ export const projects = [
     title: 'Mini Voxel Game — Sandbox 3D',
     category: 'game',
     categoryLabel: 'Game 3D',
-    status: 'Selesai • Live di GitHub',
+    status: 'Selesai • Demo Live',
     statusType: 'live',
     accent: '#5b4bff',
+    briefOption: 'Game Mini / Web Interaktif 3D',
     summary:
       'Game voxel 3D mirip Minecraft di browser dengan dunia 64×64×24, Greedy Meshing, crafting 3×3, mode Survival, TNT, portal gua bawah tanah, cuaca dinamis, co-op lokal multi-tab, dan kontrol HP landscape.',
     artwork: voxelArtwork,
@@ -168,6 +170,7 @@ export const projects = [
     status: 'Selesai • Demo Live',
     statusType: 'live',
     accent: '#ff5c6c',
+    briefOption: 'Landing Page UMKM / Portofolio',
     summary:
       'Landing page kafe & usaha lokal yang cerah, ringan, dan cepat dibuka di HP — lengkap dengan filter katalog menu, keranjang pesanan interaktif, promo bundling, dan salin format order.',
     artwork: cafeArtwork,
@@ -189,6 +192,7 @@ export const projects = [
     status: 'Selesai • Demo Live',
     statusType: 'live',
     accent: '#06b6a4',
+    briefOption: 'Web App / Tool Bisnis Ringan',
     summary:
       'Aplikasi web ringan untuk freelancer dan pelaku UMKM: buat invoice profesional siap cetak PDF, simpan riwayat ke LocalStorage, dan hitung harga pokok produksi (HPP) + margin keuntungan.',
     artwork: invoiceArtwork,
@@ -201,5 +205,31 @@ export const projects = [
     ],
     repoUrl: '',
     demoUrl: '/demos/notakilat/',
+  },
+  {
+    id: 'bilal-bin-rabah-animasi',
+    title: 'Kisah Bilal bin Rabah — Video Animasi Pendek',
+    category: 'animasi',
+    categoryLabel: 'Video Animasi',
+    status: 'Selesai • Tonton Video',
+    statusType: 'live',
+    accent: '#ffb703',
+    mediaType: 'video',
+    videoUrl: siteConfig.animationVideoUrl,
+    posterUrl: siteConfig.animationPosterUrl,
+    durationLabel: '01:52 • 9:16',
+    briefOption: 'Video Animasi / Reels & Shorts',
+    summary:
+      'Video animasi storytelling vertikal bergaya kartun 2.5D/3D yang mengisahkan keteguhan Bilal bin Rabah — lengkap dengan subtitle sorot kata (karaoke) dan audio penuh, siap tayang untuk Reels, Shorts, maupun TikTok.',
+    artwork: '',
+    tags: ['Animasi Storytelling', 'Reels / Shorts 9:16', 'Full Audio', 'Custom Order'],
+    highlights: [
+      'Format vertikal HD 9:16 (720×1280 web-optimized) siap langsung tayang di Instagram Reels, YouTube Shorts, dan TikTok.',
+      'Alur storytelling 01:52 dengan adegan bervariasi, ekspresi karakter, dan transisi visual yang enak diikuti.',
+      'Lengkap dengan audio penuh dan subtitle dinamis beraksen warna kuning agar mudah dibaca tanpa suara.',
+      'Bisa dipesan custom untuk kisah tokoh, dakwah, edukasi, sejarah, hingga video promosi produk UMKM.',
+    ],
+    repoUrl: '',
+    demoUrl: '',
   },
 ];

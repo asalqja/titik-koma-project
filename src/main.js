@@ -27,9 +27,15 @@ function renderProjectCard(project) {
     .map((t) => `<span class="tag">${escapeHtml(t)}</span>`)
     .join('');
 
+  const isVideo = project.mediaType === 'video';
   const linksHtml = [
-    `<button type="button" class="btn btn-primary btn-sm" data-open-project="${escapeHtml(project.id)}">Detail</button>`,
+    `<button type="button" class="btn btn-primary btn-sm" data-open-project="${escapeHtml(project.id)}">${isVideo ? '▶ Tonton &amp; Detail' : 'Detail'}</button>`,
   ];
+  if (isVideo && project.briefOption) {
+    linksHtml.push(
+      `<button type="button" class="btn btn-amber btn-sm" data-select-brief="${escapeHtml(project.briefOption)}">Pesan Animasi →</button>`
+    );
+  }
   if (project.demoUrl) {
     linksHtml.push(
       `<a class="btn btn-mint btn-sm" href="${escapeHtml(project.demoUrl)}" target="_blank" rel="noopener noreferrer">Demo Live ↗</a>`
@@ -41,12 +47,25 @@ function renderProjectCard(project) {
     );
   }
 
-  return `
-    <article class="project-card reveal" data-category="${escapeHtml(project.category)}">
+  const thumbContent = isVideo
+    ? `
+      <div class="project-thumb video-thumb" data-open-project="${escapeHtml(project.id)}" role="button" tabindex="0" aria-label="Tonton video ${escapeHtml(project.title)}">
+        <img class="video-thumb-backdrop" src="${escapeHtml(project.posterUrl)}" alt="" aria-hidden="true" loading="lazy" />
+        <img class="video-thumb-poster" src="${escapeHtml(project.posterUrl)}" alt="Preview ${escapeHtml(project.title)}" loading="lazy" />
+        <span class="video-play-pill">▶ Tonton ${escapeHtml(project.durationLabel?.split('•')[0]?.trim() || 'Video')}</span>
+        <span class="status-badge ${escapeHtml(project.statusType)}">${escapeHtml(project.status)}</span>
+      </div>
+    `
+    : `
       <div class="project-thumb">
         ${project.artwork}
         <span class="status-badge ${escapeHtml(project.statusType)}">${escapeHtml(project.status)}</span>
       </div>
+    `;
+
+  return `
+    <article class="project-card reveal" data-category="${escapeHtml(project.category)}">
+      ${thumbContent}
       <div class="project-body">
         <div class="project-cat" style="color: ${escapeHtml(project.accent)}">${escapeHtml(project.categoryLabel)}</div>
         <h3>${escapeHtml(project.title)}</h3>
@@ -81,6 +100,7 @@ function renderApp() {
 
         <ul class="nav-links">
           <li><a href="#karya">Karya</a></li>
+          <li><a href="#animasi">Animasi</a></li>
           <li><a href="#layanan">Layanan</a></li>
           <li><a href="#tentang">Tentang</a></li>
           <li><a href="#kontak">Kontak</a></li>
@@ -94,6 +114,7 @@ function renderApp() {
       </div>
       <nav id="mobile-drawer" class="mobile-drawer" aria-label="Menu Mobile">
         <a href="#karya">Karya</a>
+        <a href="#animasi">Animasi</a>
         <a href="#layanan">Layanan</a>
         <a href="#tentang">Tentang</a>
         <a href="#kontak">Kontak</a>
@@ -113,17 +134,18 @@ function renderApp() {
             </h1>
             <p class="hero-desc">
               Halo! <strong>${escapeHtml(siteConfig.brandName)}</strong> membantu UMKM, kreator, dan brand membangun
-              <strong>landing page</strong>, <strong>web app ringan</strong>, hingga <strong>pengalaman 3D interaktif</strong>
-              yang cepat di HP maupun laptop.
+              <strong>landing page</strong>, <strong>web app ringan</strong>, <strong>pengalaman 3D interaktif</strong>,
+              hingga <strong>video animasi kreatif</strong> yang siap tayang di HP maupun laptop.
             </p>
             <div class="hero-cta">
               <a href="#karya" class="btn btn-primary">Lihat Karya ↓</a>
-              <a href="#kontak" class="btn btn-ghost">Diskusi Proyek →</a>
+              <a href="#animasi" class="btn btn-amber">Tonton Animasi ▶</a>
             </div>
             <div class="hero-chips">
               <span class="chip chip-amber">⚡ Cepat &amp; Ringan</span>
               <span class="chip chip-mint">📱 Responsif HP</span>
               <span class="chip chip-coral">🎮 Interaktif 3D</span>
+              <span class="chip chip-indigo">🎬 Video Animasi</span>
             </div>
           </div>
 
@@ -141,6 +163,7 @@ function renderApp() {
     <span class="tok-str">'Landing Page UMKM'</span>,
     <span class="tok-str">'Web App &amp; Tools'</span>,
     <span class="tok-str">'Game Web 3D'</span>,
+    <span class="tok-str">'Video Animasi &amp; Shorts'</span>,
   ],
   siapFreelance: <span class="tok-num">true</span>,
 }<span class="tok-punc">;</span>
@@ -159,7 +182,7 @@ function renderApp() {
               <span class="section-kicker">Portofolio Pilihan</span>
               <h2>Karya &amp; Eksperimen Terbaru</h2>
               <p class="section-sub">
-                Mulai dari game voxel 3D interaktif yang sudah live di GitHub sampai konsep web siap kustom untuk klien.
+                Mulai dari game voxel 3D interaktif yang sudah live, landing page &amp; web app siap pakai, sampai video animasi storytelling untuk sosial media.
               </p>
             </div>
             <div class="filter-group" role="tablist" aria-label="Filter kategori proyek">
@@ -169,6 +192,80 @@ function renderApp() {
 
           <div id="projects-grid" class="projects-grid">
             ${projects.map(renderProjectCard).join('')}
+          </div>
+        </div>
+      </section>
+
+      <section id="animasi" class="section">
+        <div class="container">
+          <div class="animasi-showcase reveal">
+            <div class="phone-stage">
+              <div class="floating-badge animasi-badge-top">🎬 9:16 Reels &amp; Shorts</div>
+              <div class="phone-mockup">
+                <div class="phone-notch" aria-hidden="true"></div>
+                <div class="phone-screen">
+                  <video
+                    id="showcase-video"
+                    controls
+                    playsinline
+                    preload="metadata"
+                    poster="${escapeHtml(siteConfig.animationPosterUrl)}"
+                    src="${escapeHtml(siteConfig.animationVideoUrl)}"
+                  ></video>
+                  <button type="button" id="showcase-play-btn" class="showcase-play-overlay" aria-label="Putar video Kisah Bilal bin Rabah">
+                    <span class="play-circle">▶</span>
+                    <span class="play-label">Putar Karya</span>
+                  </button>
+                </div>
+              </div>
+              <div class="floating-badge animasi-badge-bottom">⏱ 01:52 • HD Audio</div>
+            </div>
+
+            <div class="animasi-copy">
+              <span class="section-kicker">Studio Video Animasi</span>
+              <h2>Cerita &amp; Promosi Lebih Hidup Lewat Video Animasi<span class="semi-highlight">;</span></h2>
+              <p>
+                Tonton contoh karya asli kami — <strong>Kisah Bilal bin Rabah</strong> — animasi storytelling vertikal lengkap dengan
+                subtitle dinamis dan audio penuh. Mau bikin konten serupa untuk channel, dakwah, edukasi, atau promosi produkmu?
+                Bisa pesan langsung lewat <strong>${escapeHtml(siteConfig.brandName)}</strong>!
+              </p>
+
+              <div class="animasi-features">
+                <div class="animasi-feat-item">
+                  <span class="feat-icon">📱</span>
+                  <div>
+                    <h4>Format Reels, Shorts &amp; TikTok</h4>
+                    <p>Vertikal 9:16 atau landscape 16:9 siap langsung di-upload.</p>
+                  </div>
+                </div>
+                <div class="animasi-feat-item">
+                  <span class="feat-icon">📖</span>
+                  <div>
+                    <h4>Storytelling &amp; Edukasi</h4>
+                    <p>Kisah tokoh, dakwah, sejarah, hingga materi visual menarik.</p>
+                  </div>
+                </div>
+                <div class="animasi-feat-item">
+                  <span class="feat-icon">🛍️</span>
+                  <div>
+                    <h4>Promo &amp; Iklan UMKM</h4>
+                    <p>Perkenalkan produk atau brand kamu dengan visual berkesan.</p>
+                  </div>
+                </div>
+                <div class="animasi-feat-item">
+                  <span class="feat-icon">🎙️</span>
+                  <div>
+                    <h4>Siap Tayang Full Audio</h4>
+                    <p>Narasi, musik latar, dan subtitle berwarna opsional.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="hero-cta" style="margin-bottom: 0">
+                <button type="button" class="btn btn-amber" data-select-brief="Video Animasi / Reels &amp; Shorts">Pesan Video Animasi →</button>
+                <button type="button" id="showcase-toggle-btn" class="btn btn-ghost">▶ Putar / Jeda Karya</button>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -218,6 +315,17 @@ function renderApp() {
                 <li>Kontrol keyboard &amp; sentuh responsif</li>
               </ul>
             </div>
+
+            <div class="service-card reveal" style="--card-accent: var(--amber)">
+              <div class="service-icon">🎬</div>
+              <h3>Video Animasi &amp; Shorts</h3>
+              <p>Video animasi storytelling untuk Reels, YouTube Shorts, TikTok, dakwah, edukasi, dan iklan UMKM.</p>
+              <ul class="service-list">
+                <li>Format vertikal 9:16 atau 16:9</li>
+                <li>Subtitle dinamis &amp; audio penuh</li>
+                <li>Revisi naskah &amp; alur cerita fleksibel</li>
+              </ul>
+            </div>
           </div>
         </div>
       </section>
@@ -233,8 +341,8 @@ function renderApp() {
                 lanjutan cerita dan ide baru yang bisa dibangun.
               </p>
               <p>
-                Fokus kami sederhana: bikin proyek web yang <strong>bersih, cepat, responsif, dan menyenangkan dipakai</strong>,
-                dengan harga ramah untuk proyek awal maupun UMKM.
+                Fokus kami sederhana: bikin karya digital — dari <strong>website &amp; aplikasi ringan</strong> hingga
+                <strong>video animasi bercerita</strong> — yang bersih, cepat, menarik, dan ramah untuk proyek awal maupun UMKM.
               </p>
               <div class="stack-pills">
                 <span class="stack-pill">HTML5</span>
@@ -243,6 +351,8 @@ function renderApp() {
                 <span class="stack-pill">Vite</span>
                 <span class="stack-pill">Three.js</span>
                 <span class="stack-pill">Web Audio</span>
+                <span class="stack-pill">Video Animasi</span>
+                <span class="stack-pill">Motion Storytelling</span>
                 <span class="stack-pill">Git &amp; GitHub</span>
                 <span class="stack-pill">Netlify / Vercel</span>
               </div>
@@ -316,6 +426,7 @@ function renderApp() {
                   <option value="Landing Page UMKM / Portofolio">Landing Page UMKM / Portofolio</option>
                   <option value="Web App / Tool Bisnis Ringan">Web App / Tool Bisnis Ringan</option>
                   <option value="Game Mini / Web Interaktif 3D">Game Mini / Web Interaktif 3D</option>
+                  <option value="Video Animasi / Reels &amp; Shorts">Video Animasi / Reels &amp; Shorts</option>
                   <option value="Lainnya / Tanya Dulu">Lainnya / Tanya Dulu</option>
                 </select>
               </div>
@@ -428,15 +539,40 @@ function initProjectModal() {
   const bodyEl = document.getElementById('modal-body');
 
   const close = () => {
+    const modalVideo = document.getElementById('modal-video');
+    if (modalVideo) {
+      modalVideo.pause();
+    }
     backdrop.classList.remove('open');
     backdrop.setAttribute('aria-hidden', 'true');
+    artEl.innerHTML = '';
   };
 
   const open = (projectId) => {
     const p = projects.find((item) => item.id === projectId);
     if (!p) return;
 
-    artEl.innerHTML = `
+    const showcaseVideo = document.getElementById('showcase-video');
+    if (p.mediaType === 'video' && showcaseVideo && !showcaseVideo.paused) {
+      showcaseVideo.pause();
+    }
+
+    artEl.innerHTML =
+      p.mediaType === 'video'
+        ? `
+      <div class="modal-video-stage">
+        <video
+          id="modal-video"
+          controls
+          playsinline
+          preload="metadata"
+          poster="${escapeHtml(p.posterUrl)}"
+          src="${escapeHtml(p.videoUrl)}"
+        ></video>
+      </div>
+      <button type="button" id="modal-close-btn" class="modal-close" aria-label="Tutup">✕</button>
+    `
+        : `
       ${p.artwork}
       <button type="button" id="modal-close-btn" class="modal-close" aria-label="Tutup">✕</button>
     `;
@@ -452,9 +588,15 @@ function initProjectModal() {
         `<a class="btn btn-primary btn-sm" href="${escapeHtml(p.repoUrl)}" target="_blank" rel="noopener noreferrer">Lihat Source di GitHub ↗</a>`
       );
     }
-    actionBtns.push(
-      `<a class="btn btn-amber btn-sm" href="#kontak" id="modal-ask-btn">Pesan Proyek Serupa →</a>`
-    );
+    if (p.briefOption) {
+      actionBtns.push(
+        `<button type="button" class="btn btn-amber btn-sm" data-select-brief="${escapeHtml(p.briefOption)}">Pesan Proyek Serupa →</button>`
+      );
+    } else {
+      actionBtns.push(
+        `<a class="btn btn-amber btn-sm" href="#kontak" id="modal-ask-btn">Pesan Proyek Serupa →</a>`
+      );
+    }
 
     bodyEl.innerHTML = `
       <div class="project-cat" style="color: ${escapeHtml(p.accent)}; margin-bottom: 4px">${escapeHtml(p.categoryLabel)} • ${escapeHtml(p.status)}</div>
@@ -481,12 +623,71 @@ function initProjectModal() {
     if (trigger) open(trigger.dataset.openProject);
   });
 
+  document.addEventListener('keydown', (e) => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.matches?.('.video-thumb[data-open-project]')) {
+      e.preventDefault();
+      open(e.target.dataset.openProject);
+    }
+  });
+
   backdrop.addEventListener('click', (e) => {
     if (e.target === backdrop) close();
   });
 
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && backdrop.classList.contains('open')) close();
+  });
+
+  return { close };
+}
+
+function initShowcaseVideo() {
+  const video = document.getElementById('showcase-video');
+  const overlayBtn = document.getElementById('showcase-play-btn');
+  const toggleBtn = document.getElementById('showcase-toggle-btn');
+  if (!video || !overlayBtn || !toggleBtn) return;
+
+  const syncUi = () => {
+    const isPlaying = !video.paused && !video.ended;
+    overlayBtn.classList.toggle('is-hidden', isPlaying);
+    toggleBtn.textContent = isPlaying ? '⏸ Jeda Video' : '▶ Putar / Jeda Karya';
+  };
+
+  const togglePlay = () => {
+    if (video.paused || video.ended) {
+      video.play().catch(() => {
+        showToast('Klik tombol play pada video untuk memutar.');
+      });
+    } else {
+      video.pause();
+    }
+  };
+
+  overlayBtn.addEventListener('click', togglePlay);
+  toggleBtn.addEventListener('click', togglePlay);
+  video.addEventListener('play', syncUi);
+  video.addEventListener('pause', syncUi);
+  video.addEventListener('ended', syncUi);
+  syncUi();
+}
+
+function initBriefShortcuts(modalController) {
+  const briefSelect = document.getElementById('brief-type');
+  const briefName = document.getElementById('brief-name');
+  const contactSection = document.getElementById('kontak');
+
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-select-brief]');
+    if (!btn) return;
+    const optionValue = btn.dataset.selectBrief;
+    if (modalController) modalController.close();
+    if (briefSelect && optionValue) {
+      const hasOption = Array.from(briefSelect.options).some((o) => o.value === optionValue);
+      if (hasOption) briefSelect.value = optionValue;
+    }
+    contactSection?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setTimeout(() => briefName?.focus({ preventScroll: true }), 450);
+    showToast(`Jenis proyek dipilih: ${optionValue}`);
   });
 }
 
@@ -557,6 +758,8 @@ renderApp();
 initTheme();
 initMobileMenu();
 initFilters();
-initProjectModal();
+const modalController = initProjectModal();
+initShowcaseVideo();
+initBriefShortcuts(modalController);
 initBriefForm();
 initScrollReveal();

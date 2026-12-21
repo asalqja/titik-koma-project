@@ -12,8 +12,12 @@ export const siteConfig = {
   githubUrl: 'https://github.com/asalqja',
   voxelRepoUrl: 'https://github.com/asalqja/prototipe-minecraft',
 
-  // Isi jika link Netlify / Vercel game sudah tayang, mis: 'https://mini-voxel.netlify.app'
-  voxelDemoUrl: '',
+  // Link live game Mini Voxel Game di Netlify
+  voxelDemoUrl: 'https://prototipe-minecraft.netlify.app/',
+
+  // Media video animasi lokal yang dioptimasi untuk web (public/media/)
+  animationVideoUrl: '/media/bilal-bin-rabah-short.mp4',
+  animationPosterUrl: '/media/bilal-bin-rabah-poster.jpg',
 
   // Kontak publik (tanpa WhatsApp pribadi)
   email: 'fatihbagja123@gmail.com',

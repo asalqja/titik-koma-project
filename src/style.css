@@ -389,6 +389,7 @@ textarea {
 .chip-amber { background: #fef3c7; color: #171923; }
 .chip-mint { background: #ccfbf1; color: #171923; }
 .chip-coral { background: #ffe4e6; color: #171923; }
+.chip-indigo { background: #e0e7ff; color: #171923; }
 
 /* Floating Hero Studio Window */
 .hero-visual {
@@ -549,7 +550,7 @@ textarea {
 /* Portfolio Grid */
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px;
 }
 
@@ -582,8 +583,68 @@ textarea {
   display: block;
 }
 
+.project-thumb.video-thumb {
+  position: relative;
+  aspect-ratio: 480 / 280;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #1b2240 0%, #3b2667 52%, #b45309 100%);
+  cursor: pointer;
+}
+
+.video-thumb-backdrop {
+  position: absolute;
+  inset: -14px;
+  width: calc(100% + 28px);
+  height: calc(100% + 28px);
+  object-fit: cover;
+  filter: blur(18px) brightness(0.55) saturate(1.2);
+  transform: scale(1.06);
+  pointer-events: none;
+}
+
+.video-thumb-poster {
+  position: relative;
+  z-index: 1;
+  height: 92%;
+  width: auto;
+  max-width: 58%;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 2.5px solid #171923;
+  box-shadow: 4px 4px 0 rgba(23, 25, 35, 0.85);
+  transition: transform 0.2s ease;
+}
+
+.project-card:hover .video-thumb-poster {
+  transform: scale(1.03);
+}
+
+.video-play-pill {
+  position: absolute;
+  z-index: 2;
+  bottom: 14px;
+  right: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 2px solid #171923;
+  background: var(--amber);
+  color: #171923;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: 2px 2px 0 #171923;
+}
+
 .status-badge {
   position: absolute;
+  z-index: 2;
   top: 12px;
   left: 12px;
   padding: 4px 10px;
@@ -652,10 +713,189 @@ textarea {
   margin-top: 6px;
 }
 
+/* Studio Video Animasi Showcase */
+.animasi-showcase {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 38px;
+  align-items: center;
+  background: var(--bg-elevated);
+  border: 3px solid var(--border);
+  border-radius: 26px;
+  padding: 36px;
+  box-shadow: var(--shadow-lg);
+}
+
+.phone-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 12px;
+}
+
+.phone-mockup {
+  position: relative;
+  width: min(296px, 100%);
+  padding: 12px 10px 14px;
+  border-radius: 34px;
+  background: #171923;
+  border: 3px solid var(--border);
+  box-shadow: 8px 8px 0 var(--indigo);
+}
+
+[data-theme='dark'] .phone-mockup {
+  background: #0b0e18;
+  box-shadow: 8px 8px 0 rgba(255, 183, 3, 0.72);
+}
+
+.phone-notch {
+  width: 82px;
+  height: 12px;
+  border-radius: 999px;
+  background: #2b314a;
+  margin: 0 auto 10px;
+}
+
+.phone-screen {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #0b0e18;
+  border: 2px solid rgba(255, 255, 255, 0.14);
+}
+
+.phone-screen video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  background: #000000;
+}
+
+.showcase-play-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border: 0;
+  background: linear-gradient(to top, rgba(16, 19, 34, 0.68), rgba(16, 19, 34, 0.16) 55%, transparent);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.showcase-play-overlay.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.play-circle {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 3px solid #171923;
+  background: var(--amber);
+  color: #171923;
+  font-size: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 4px;
+  box-shadow: 4px 4px 0 #171923;
+  transition: transform 0.16s ease;
+}
+
+.showcase-play-overlay:hover .play-circle {
+  transform: scale(1.08);
+}
+
+.play-label {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 2px solid #171923;
+  background: #ffffff;
+  color: #171923;
+  font-size: 12px;
+  font-weight: 800;
+  box-shadow: 2px 2px 0 #171923;
+}
+
+.animasi-badge-top {
+  top: 6px;
+  left: 4px;
+  background: var(--amber);
+  color: #171923;
+  transform: rotate(-5deg);
+  z-index: 4;
+}
+
+.animasi-badge-bottom {
+  bottom: 8px;
+  right: 4px;
+  background: var(--coral);
+  color: #ffffff;
+  transform: rotate(4deg);
+  z-index: 4;
+}
+
+.animasi-copy h2 {
+  font-size: clamp(1.7rem, 3vw, 2.35rem);
+  letter-spacing: -0.7px;
+  margin-bottom: 14px;
+}
+
+.animasi-copy > p {
+  color: var(--text-muted);
+  font-size: 15px;
+  margin-bottom: 22px;
+}
+
+.animasi-features {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.animasi-feat-item {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 13px;
+  border-radius: 14px;
+  border: 2px solid var(--border);
+  background: var(--bg-soft);
+}
+
+.feat-icon {
+  font-size: 20px;
+  line-height: 1.2;
+  flex: 0 0 auto;
+}
+
+.animasi-feat-item h4 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 14px;
+  margin-bottom: 2px;
+}
+
+.animasi-feat-item p {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
 /* Services Grid */
 .services-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 22px;
 }
 
@@ -948,6 +1188,25 @@ textarea {
   display: block;
 }
 
+.modal-video-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 16px;
+  background: linear-gradient(135deg, #101322 0%, #271f4b 55%, #78350f 100%);
+}
+
+.modal-video-stage video {
+  width: auto;
+  max-width: 100%;
+  max-height: 58vh;
+  border-radius: 14px;
+  border: 2.5px solid #e2e8f0;
+  background: #000000;
+  display: block;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
 .modal-close {
   position: absolute;
   top: 12px;
@@ -1045,7 +1304,8 @@ textarea {
 @media (max-width: 960px) {
   .hero-grid,
   .about-grid,
-  .contact-box {
+  .contact-box,
+  .animasi-showcase {
     grid-template-columns: 1fr;
   }
 
@@ -1070,8 +1330,14 @@ textarea {
   }
 
   .projects-grid,
-  .services-grid {
+  .services-grid,
+  .animasi-features {
     grid-template-columns: 1fr;
+  }
+
+  .animasi-showcase {
+    padding: 22px;
+    gap: 24px;
   }
 
   .badge-top {
@@ -1082,6 +1348,16 @@ textarea {
   .badge-bottom {
     left: 6px;
     bottom: -14px;
+  }
+
+  .animasi-badge-top {
+    left: 0;
+    top: 2px;
+  }
+
+  .animasi-badge-bottom {
+    right: 0;
+    bottom: 2px;
   }
 
   .contact-box {
