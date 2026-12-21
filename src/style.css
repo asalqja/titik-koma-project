@@ -729,13 +729,15 @@ textarea {
   z-index: 2;
   top: 12px;
   left: 12px;
-  padding: 4px 10px;
+  padding: 5px 11px;
   border-radius: 999px;
   border: 2px solid #171923;
   font-size: 11px;
   font-weight: 800;
+  line-height: 1.25;
   color: #171923;
   background: #ffffff;
+  box-shadow: 2px 2px 0 #171923;
 }
 
 .status-badge.live {
