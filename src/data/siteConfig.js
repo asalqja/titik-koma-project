@@ -24,4 +24,10 @@ export const siteConfig = {
   instagramHandle: '@fatih_qja',
   instagramUrl: 'https://instagram.com/fatih_qja',
   location: 'Indonesia • Remote Friendly',
+
+  // Profil pemilik & integrasi form
+  ownerName: 'Fatih',
+  ownerRole: 'Founder & Creative Builder',
+  responseTime: 'Respon < 24 jam',
+  netlifyFormName: 'brief-titik-koma',
 };

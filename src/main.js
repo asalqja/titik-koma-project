@@ -1,6 +1,6 @@
 import './style.css';
 import { siteConfig } from './data/siteConfig.js';
-import { PROJECT_CATEGORIES, projects } from './data/projects.js';
+import { PROJECT_CATEGORIES, projects, SERVICES, FAQ_ITEMS } from './data/projects.js';
 
 const THEME_KEY = 'titik-koma:theme';
 
@@ -57,8 +57,8 @@ function renderProjectCard(project) {
       </div>
     `
     : `
-      <div class="project-thumb">
-        ${project.artwork}
+      <div class="project-thumb image-thumb" data-open-project="${escapeHtml(project.id)}" role="button" tabindex="0" aria-label="Lihat detail ${escapeHtml(project.title)}">
+        <img class="project-thumb-img" src="${escapeHtml(project.thumbUrl)}" alt="Tampilan ${escapeHtml(project.title)}" loading="lazy" />
         <span class="status-badge ${escapeHtml(project.statusType)}">${escapeHtml(project.status)}</span>
       </div>
     `;
@@ -103,6 +103,7 @@ function renderApp() {
           <li><a href="#animasi">Animasi</a></li>
           <li><a href="#layanan">Layanan</a></li>
           <li><a href="#tentang">Tentang</a></li>
+          <li><a href="#faq">FAQ</a></li>
           <li><a href="#kontak">Kontak</a></li>
         </ul>
 
@@ -117,6 +118,7 @@ function renderApp() {
         <a href="#animasi">Animasi</a>
         <a href="#layanan">Layanan</a>
         <a href="#tentang">Tentang</a>
+        <a href="#faq">FAQ</a>
         <a href="#kontak">Kontak</a>
       </nav>
     </header>
@@ -174,6 +176,27 @@ function renderApp() {
           </div>
         </div>
       </section>
+
+      <div class="container stats-wrap">
+        <div class="stats-strip reveal" aria-label="Ringkasan keunggulan Titik Koma Project">
+          <div class="stat-item">
+            <span class="stat-value">4+</span>
+            <span class="stat-label">Karya Live &amp; Video Asli</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value">&lt; 24 Jam</span>
+            <span class="stat-label">Respon Cepat</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value">2–7 Hari</span>
+            <span class="stat-label">Estimasi Pengerjaan</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value">100%</span>
+            <span class="stat-label">Mobile Friendly</span>
+          </div>
+        </div>
+      </div>
 
       <section id="karya" class="section">
         <div class="container">
@@ -274,58 +297,38 @@ function renderApp() {
         <div class="container">
           <div class="section-header">
             <div>
-              <span class="section-kicker">Yang Bisa Dibantu</span>
+              <span class="section-kicker">Paket &amp; Estimasi</span>
               <h2>Layanan Ramah Freelance &amp; UMKM</h2>
               <p class="section-sub">
-                Cocok untuk yang butuh website pertama, tampilan segar, atau tool kecil tanpa ribet langganan mahal.
+                Harga transparan tanpa biaya tersembunyi — cocok untuk website pertama, tool bisnis ringan, maupun video animasi promosi.
               </p>
             </div>
           </div>
 
           <div class="services-grid">
-            <div class="service-card reveal" style="--card-accent: var(--coral)">
-              <div class="service-icon">🎨</div>
-              <h3>Landing Page &amp; Portofolio</h3>
-              <p>Halaman profil usaha, kafe, produk digital, atau personal brand yang menarik dan nyaman di HP.</p>
-              <ul class="service-list">
-                <li>Desain modern &amp; berwarna</li>
-                <li>Tombol order langsung ke WhatsApp</li>
-                <li>Deploy siap pakai ke Netlify/Vercel</li>
-              </ul>
-            </div>
+            ${SERVICES.map(
+              (s) => `
+              <article class="service-card reveal" style="--card-accent: ${s.accent}">
+                <div class="service-top">
+                  <div class="service-icon">${s.icon}</div>
+                  <div class="price-row">
+                    <span class="price-badge">${escapeHtml(s.priceFrom)}</span>
+                    <span class="price-meta">⏱ ${escapeHtml(s.duration)} • ✏️ ${escapeHtml(s.revisions)}</span>
+                  </div>
+                </div>
+                <h3>${escapeHtml(s.title)}</h3>
+                <p>${escapeHtml(s.desc)}</p>
+                <ul class="service-list">
+                  ${s.features.map((f) => `<li>${escapeHtml(f)}</li>`).join('')}
+                </ul>
+                <button type="button" class="btn btn-ghost btn-sm service-cta" data-select-brief="${escapeHtml(s.briefOption)}">${escapeHtml(s.ctaLabel)}</button>
+              </article>
+            `
+            ).join('')}
+          </div>
 
-            <div class="service-card reveal" style="--card-accent: var(--mint)">
-              <div class="service-icon">🛠️</div>
-              <h3>Web App &amp; Tool Bisnis</h3>
-              <p>Aplikasi browser ringan seperti generator invoice, kalkulator HPP, katalog produk, atau form rekap.</p>
-              <ul class="service-list">
-                <li>Cepat &amp; bisa dipakai tanpa install</li>
-                <li>Simpan data otomatis di browser</li>
-                <li>Siap ekspor / cetak rapi ke PDF</li>
-              </ul>
-            </div>
-
-            <div class="service-card reveal" style="--card-accent: var(--indigo)">
-              <div class="service-icon">🎮</div>
-              <h3>Web Interaktif &amp; Game 3D</h3>
-              <p>Pengalaman visual Three.js, mini game edukasi/promosi HTML5, dan eksperimen web unik.</p>
-              <ul class="service-list">
-                <li>Ringan di laptop maupun HP</li>
-                <li>Efek audio &amp; animasi prosedural</li>
-                <li>Kontrol keyboard &amp; sentuh responsif</li>
-              </ul>
-            </div>
-
-            <div class="service-card reveal" style="--card-accent: var(--amber)">
-              <div class="service-icon">🎬</div>
-              <h3>Video Animasi &amp; Shorts</h3>
-              <p>Video animasi storytelling untuk Reels, YouTube Shorts, TikTok, dakwah, edukasi, dan iklan UMKM.</p>
-              <ul class="service-list">
-                <li>Format vertikal 9:16 atau 16:9</li>
-                <li>Subtitle dinamis &amp; audio penuh</li>
-                <li>Revisi naskah &amp; alur cerita fleksibel</li>
-              </ul>
-            </div>
+          <div class="pricing-note reveal">
+            💡 Harga fleksibel mengikuti kompleksitas &amp; durasi. Konsultasi ide &amp; estimasi <strong>100% gratis</strong> sebelum mulai!
           </div>
         </div>
       </section>
@@ -334,15 +337,23 @@ function renderApp() {
         <div class="container">
           <div class="about-grid">
             <div class="about-card reveal">
-              <span class="section-kicker">Filosofi ;</span>
-              <h2>Kenapa <span style="color: var(--coral)">Titik Koma</span>?</h2>
+              <div class="creator-profile">
+                <div class="creator-avatar" aria-hidden="true">F<span>;</span></div>
+                <div class="creator-info">
+                  <div class="creator-name-row">
+                    <h3>${escapeHtml(siteConfig.ownerName)}</h3>
+                    <span class="creator-role-pill">${escapeHtml(siteConfig.ownerRole)}</span>
+                  </div>
+                  <div class="creator-badges">
+                    <span>📍 ${escapeHtml(siteConfig.location)}</span>
+                    <span>⚡ ${escapeHtml(siteConfig.responseTime)}</span>
+                  </div>
+                </div>
+              </div>
               <p>
-                Dalam pemrograman dan penulisan, <strong>titik koma (;)</strong> berarti kalimat belum berakhir — selalu ada
-                lanjutan cerita dan ide baru yang bisa dibangun.
-              </p>
-              <p>
-                Fokus kami sederhana: bikin karya digital — dari <strong>website &amp; aplikasi ringan</strong> hingga
-                <strong>video animasi bercerita</strong> — yang bersih, cepat, menarik, dan ramah untuk proyek awal maupun UMKM.
+                Salam kenal! Aku membangun <strong>${escapeHtml(siteConfig.brandName)}</strong> dengan filosofi sederhana:
+                tanda <strong>titik koma (;)</strong> berarti kalimat belum berakhir — selalu ada ide baru yang bisa diwujudkan
+                jadi karya digital yang <strong>bersih, cepat, menarik, dan ramah untuk proyek awal maupun UMKM</strong>.
               </p>
               <div class="stack-pills">
                 <span class="stack-pill">HTML5</span>
@@ -389,6 +400,36 @@ function renderApp() {
         </div>
       </section>
 
+      <section id="faq" class="section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="section-kicker">Tanya Jawab</span>
+              <h2>Pertanyaan yang Sering Diajukan</h2>
+              <p class="section-sub">
+                Jawaban singkat seputar harga, revisi, hosting, dan alur pengerjaan supaya kamu bisa pesan dengan tenang.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-list">
+            ${FAQ_ITEMS.map(
+              (item, idx) => `
+              <details class="faq-item reveal"${idx === 0 ? ' open' : ''}>
+                <summary>
+                  <span>${escapeHtml(item.q)}</span>
+                  <span class="faq-toggle-icon" aria-hidden="true">+</span>
+                </summary>
+                <div class="faq-answer">
+                  <p>${escapeHtml(item.a)}</p>
+                </div>
+              </details>
+            `
+            ).join('')}
+          </div>
+        </div>
+      </section>
+
       <section id="kontak" class="section">
         <div class="container">
           <div class="contact-box reveal">
@@ -396,8 +437,8 @@ function renderApp() {
               <span class="section-kicker">Mulai Proyek</span>
               <h2>Punya ide seru? Yuk lanjutkan bareng<span class="semi-highlight">;</span></h2>
               <p>
-                Isi brief singkat di samping — pesan otomatis dirapikan dan disalin ke clipboard agar siap kamu kirim lewat
-                <strong> Email</strong> atau <strong>DM Instagram ${escapeHtml(siteConfig.instagramHandle)}</strong>.
+                Isi brief singkat di samping — pesan otomatis dirapikan, tersalin ke clipboard, dan dikirim langsung
+                lewat <strong>DM Instagram ${escapeHtml(siteConfig.instagramHandle)}</strong> atau <strong>Email</strong>.
               </p>
               <div class="contact-links">
                 <a class="contact-link" href="mailto:${escapeHtml(siteConfig.email)}">
@@ -415,27 +456,63 @@ function renderApp() {
               </div>
             </div>
 
-            <form id="brief-form" class="contact-form">
-              <div class="field">
-                <label for="brief-name">Nama / Usaha</label>
-                <input id="brief-name" type="text" placeholder="Contoh: Budi — Kopi Senja" required />
+            <div>
+              <form
+                id="brief-form"
+                class="contact-form"
+                name="${escapeHtml(siteConfig.netlifyFormName)}"
+                method="POST"
+                data-netlify="true"
+                netlify-honeypot="bot-field"
+              >
+                <input type="hidden" name="form-name" value="${escapeHtml(siteConfig.netlifyFormName)}" />
+                <input type="hidden" name="bot-field" />
+                <div class="field">
+                  <label for="brief-name">Nama / Usaha</label>
+                  <input id="brief-name" name="name" type="text" placeholder="Contoh: Budi — Kopi Senja" required />
+                </div>
+                <div class="field">
+                  <label for="brief-contact">Email atau Username IG Kamu</label>
+                  <input id="brief-contact" name="contact" type="text" placeholder="Contoh: @kopisenja atau budi@email.com" required />
+                </div>
+                <div class="field">
+                  <label for="brief-type">Jenis Proyek</label>
+                  <select id="brief-type" name="project_type">
+                    <option value="Landing Page UMKM / Portofolio">Landing Page UMKM / Portofolio</option>
+                    <option value="Web App / Tool Bisnis Ringan">Web App / Tool Bisnis Ringan</option>
+                    <option value="Game Mini / Web Interaktif 3D">Game Mini / Web Interaktif 3D</option>
+                    <option value="Video Animasi / Reels &amp; Shorts">Video Animasi / Reels &amp; Shorts</option>
+                    <option value="Lainnya / Tanya Dulu">Lainnya / Tanya Dulu</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="brief-msg">Cerita Singkat</label>
+                  <textarea id="brief-msg" name="message" placeholder="Ceritakan sedikit kebutuhan, durasi/jumlah halaman, atau referensi gaya yang kamu suka..." required></textarea>
+                </div>
+                <button type="submit" id="brief-submit-btn" class="btn btn-primary">Kirim &amp; Siapkan Brief →</button>
+              </form>
+
+              <div id="brief-success-box" class="brief-success-box" hidden aria-live="polite">
+                <p id="brief-success-text" class="brief-success-text">
+                  ✅ Brief siap &amp; sudah disalin ke clipboard! Tinggal tempel di DM IG atau kirim lewat Email.
+                </p>
+                <div class="brief-success-actions">
+                  <a
+                    id="brief-ig-link"
+                    class="btn btn-amber btn-sm"
+                    href="${escapeHtml(siteConfig.instagramUrl)}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >📸 Kirim via DM IG ${escapeHtml(siteConfig.instagramHandle)} ↗</a>
+                  <a
+                    id="brief-mail-link"
+                    class="btn btn-mint btn-sm"
+                    href="mailto:${escapeHtml(siteConfig.email)}"
+                  >✉️ Kirim via Email</a>
+                  <button type="button" id="brief-recopy-btn" class="btn btn-ghost btn-sm">📋 Salin Ulang</button>
+                </div>
               </div>
-              <div class="field">
-                <label for="brief-type">Jenis Proyek</label>
-                <select id="brief-type">
-                  <option value="Landing Page UMKM / Portofolio">Landing Page UMKM / Portofolio</option>
-                  <option value="Web App / Tool Bisnis Ringan">Web App / Tool Bisnis Ringan</option>
-                  <option value="Game Mini / Web Interaktif 3D">Game Mini / Web Interaktif 3D</option>
-                  <option value="Video Animasi / Reels &amp; Shorts">Video Animasi / Reels &amp; Shorts</option>
-                  <option value="Lainnya / Tanya Dulu">Lainnya / Tanya Dulu</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="brief-msg">Cerita Singkat</label>
-                <textarea id="brief-msg" placeholder="Ceritakan sedikit kebutuhan atau referensi gaya yang kamu suka..." required></textarea>
-              </div>
-              <button type="submit" class="btn btn-primary">Salin &amp; Siapkan Brief →</button>
-            </form>
+            </div>
           </div>
         </div>
       </section>
@@ -444,6 +521,13 @@ function renderApp() {
     <footer class="footer">
       <div class="container footer-inner">
         <span>© ${new Date().getFullYear()} <strong>${escapeHtml(siteConfig.brandName)}</strong> — ${escapeHtml(siteConfig.tagline)}</span>
+        <nav class="footer-nav" aria-label="Navigasi bawah">
+          <a href="#karya">Karya</a>
+          <a href="#animasi">Animasi</a>
+          <a href="#layanan">Layanan</a>
+          <a href="#faq">FAQ</a>
+          <a href="#beranda">↑ Atas</a>
+        </nav>
         <a href="${escapeHtml(siteConfig.githubUrl)}" target="_blank" rel="noopener noreferrer">github.com/${escapeHtml(siteConfig.githubHandle)} ↗</a>
       </div>
     </footer>
@@ -573,7 +657,7 @@ function initProjectModal() {
       <button type="button" id="modal-close-btn" class="modal-close" aria-label="Tutup">✕</button>
     `
         : `
-      ${p.artwork}
+      <img class="modal-shot-img" src="${escapeHtml(p.thumbUrl)}" alt="Tampilan ${escapeHtml(p.title)}" />
       <button type="button" id="modal-close-btn" class="modal-close" aria-label="Tutup">✕</button>
     `;
 
@@ -624,7 +708,10 @@ function initProjectModal() {
   });
 
   document.addEventListener('keydown', (e) => {
-    if ((e.key === 'Enter' || e.key === ' ') && e.target.matches?.('.video-thumb[data-open-project]')) {
+    if (
+      (e.key === 'Enter' || e.key === ' ') &&
+      e.target.matches?.('.project-thumb[data-open-project]')
+    ) {
       e.preventDefault();
       open(e.target.dataset.openProject);
     }
@@ -693,42 +780,101 @@ function initBriefShortcuts(modalController) {
 
 function initBriefForm() {
   const form = document.getElementById('brief-form');
+  const submitBtn = document.getElementById('brief-submit-btn');
+  const successBox = document.getElementById('brief-success-box');
+  const successText = document.getElementById('brief-success-text');
+  const mailLink = document.getElementById('brief-mail-link');
+  const recopyBtn = document.getElementById('brief-recopy-btn');
+  let lastBriefText = '';
+
+  const copyText = async (text) => {
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch {
+      return false;
+    }
+    return false;
+  };
+
+  recopyBtn?.addEventListener('click', async () => {
+    if (!lastBriefText) return;
+    const ok = await copyText(lastBriefText);
+    showToast(ok ? 'Brief disalin ulang ke clipboard!' : 'Gagal menyalin otomatis, silakan salin manual.');
+  });
+
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const name = document.getElementById('brief-name').value.trim();
+    const contact = document.getElementById('brief-contact').value.trim();
     const type = document.getElementById('brief-type').value;
     const msg = document.getElementById('brief-msg').value.trim();
-    if (!name || !msg) {
-      showToast('Mohon isi nama dan cerita singkatnya dulu ya!');
+
+    if (!name || !contact || !msg) {
+      showToast('Mohon lengkapi nama, kontak, dan cerita singkatnya dulu ya!');
       return;
     }
 
-    const briefText = `Halo ${siteConfig.brandName}! Saya ${name}. Tertarik diskusi proyek: ${type}. Detail singkat: ${msg}`;
+    lastBriefText = `Halo ${siteConfig.brandName}! Saya ${name} (${contact}). Tertarik diskusi proyek: ${type}. Detail singkat: ${msg}`;
+    const copied = await copyText(lastBriefText);
 
-    let copied = false;
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Mengirim...';
+    }
+
+    let sentToNetlify = false;
     try {
-      if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(briefText);
-        copied = true;
-      }
+      const formData = new URLSearchParams({
+        'form-name': siteConfig.netlifyFormName,
+        'bot-field': '',
+        name,
+        contact,
+        project_type: type,
+        message: msg,
+      });
+      const res = await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: formData.toString(),
+      });
+      sentToNetlify = res.ok && !window.location.hostname.includes('127.0.0.1') && window.location.hostname !== 'localhost';
     } catch {
-      copied = false;
+      sentToNetlify = false;
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Kirim & Siapkan Brief →';
+      }
+    }
+
+    const subject = encodeURIComponent(`Brief Proyek: ${type} — ${name}`);
+    const body = encodeURIComponent(lastBriefText);
+    if (mailLink) {
+      mailLink.href = `mailto:${siteConfig.email}?subject=${subject}&body=${body}`;
+    }
+
+    if (successText) {
+      successText.textContent = sentToNetlify
+        ? '✅ Brief terkirim ke inbox & sudah disalin ke clipboard! Kamu juga bisa langsung lanjut lewat DM IG atau Email.'
+        : copied
+          ? '✅ Brief siap & sudah disalin ke clipboard! Tinggal tempel di DM IG atau kirim lewat Email.'
+          : '✅ Brief siap! Silakan lanjut kirim lewat tombol DM IG atau Email di bawah.';
+    }
+    if (successBox) {
+      successBox.hidden = false;
+      successBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
     showToast(
-      copied
-        ? `Brief disalin! Siap kirim via Email atau DM IG ${siteConfig.instagramHandle}.`
-        : `Brief siap dikirim ke ${siteConfig.email} atau IG ${siteConfig.instagramHandle}!`
+      sentToNetlify
+        ? 'Brief terkirim & disalin! Siap follow-up.'
+        : copied
+          ? `Brief disalin! Siap kirim ke IG ${siteConfig.instagramHandle} atau Email.`
+          : `Brief siap dikirim ke IG ${siteConfig.instagramHandle} atau ${siteConfig.email}.`
     );
-
-    const subject = encodeURIComponent(`Brief Proyek: ${type} — ${name}`);
-    const body = encodeURIComponent(briefText);
-    const mailLink = document.createElement('a');
-    mailLink.href = `mailto:${siteConfig.email}?subject=${subject}&body=${body}`;
-    mailLink.style.display = 'none';
-    document.body.appendChild(mailLink);
-    mailLink.click();
-    mailLink.remove();
 
     form.reset();
   });
