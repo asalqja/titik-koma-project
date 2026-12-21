@@ -601,6 +601,21 @@ textarea {
   gap: 24px;
 }
 
+@media (min-width: 769px) {
+  .projects-grid[data-active-filter='all'] .project-card:first-child {
+    grid-column: span 2;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+  }
+
+  .projects-grid[data-active-filter='all'] .project-card:first-child .project-thumb {
+    border-bottom: 0;
+    border-right: 2.5px solid var(--border);
+    aspect-ratio: auto;
+    min-height: 290px;
+  }
+}
+
 .project-card {
   display: flex;
   flex-direction: column;

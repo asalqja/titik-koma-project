@@ -180,7 +180,7 @@ function renderApp() {
       <div class="container stats-wrap">
         <div class="stats-strip reveal" aria-label="Ringkasan keunggulan Titik Koma Project">
           <div class="stat-item">
-            <span class="stat-value">4+</span>
+            <span class="stat-value">5+</span>
             <span class="stat-label">Karya Live &amp; Video Asli</span>
           </div>
           <div class="stat-item">
@@ -213,7 +213,7 @@ function renderApp() {
             </div>
           </div>
 
-          <div id="projects-grid" class="projects-grid">
+          <div id="projects-grid" class="projects-grid" data-active-filter="all">
             ${projects.map(renderProjectCard).join('')}
           </div>
         </div>
@@ -479,6 +479,7 @@ function renderApp() {
                   <label for="brief-type">Jenis Proyek</label>
                   <select id="brief-type" name="project_type">
                     <option value="Landing Page UMKM / Portofolio">Landing Page UMKM / Portofolio</option>
+                    <option value="Kartu Ucapan / Hadiah Digital Interaktif">Kartu Ucapan / Hadiah Digital Interaktif</option>
                     <option value="Web App / Tool Bisnis Ringan">Web App / Tool Bisnis Ringan</option>
                     <option value="Game Mini / Web Interaktif 3D">Game Mini / Web Interaktif 3D</option>
                     <option value="Video Animasi / Reels &amp; Shorts">Video Animasi / Reels &amp; Shorts</option>
@@ -602,12 +603,14 @@ function initMobileMenu() {
 }
 
 function initFilters() {
+  const grid = document.getElementById('projects-grid');
   const buttons = document.querySelectorAll('.filter-btn');
   const cards = document.querySelectorAll('.project-card');
 
   buttons.forEach((btn) => {
     btn.addEventListener('click', () => {
       const filter = btn.dataset.filter;
+      if (grid) grid.dataset.activeFilter = filter;
       buttons.forEach((b) => b.classList.toggle('active', b === btn));
       cards.forEach((card) => {
         const match = filter === 'all' || card.dataset.category === filter;
